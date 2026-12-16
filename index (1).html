@@ -1,0 +1,102 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Расписание зимней сессии</title>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Literata:wght@600&display=swap" rel="stylesheet">
+<style id="css">
+:root{color-scheme:light;--bg:#eef2f5;--card:#fff;--ink:#172b3a;--mute:#566976;--line:#cdd8e0;--hot:#a3284a;--link:#14607f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#101a22;--card:#19262f;--ink:#e4edf3;--mute:#9db0bd;--line:#2f414e;--hot:#f08ba5;--link:#7cc7e6}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101a22;--card:#19262f;--ink:#e4edf3;--mute:#9db0bd;--line:#2f414e;--hot:#f08ba5;--link:#7cc7e6}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Golos Text',system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:auto;padding:24px 16px}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.25}h1{font-size:2rem;margin:0 0 16px}h2{font-size:1.3rem;margin:32px 0 10px}h3{font-size:1.1rem;margin:0}
+a{color:var(--link)}.m{color:var(--mute);font-size:.9rem}
+section,nav{background:var(--card);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.d{font-weight:600}.exam{color:var(--hot);font-weight:600}.past{opacity:.5}
+button,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{cursor:pointer}
+dialog{width:min(560px,94vw);max-height:90%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px}
+label{display:block;font-size:.85rem;color:var(--mute);margin-top:8px}label input,label textarea{width:100%;display:block}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal>b{text-align:center;font-size:.8rem;color:var(--mute)}
+.cal button{min-height:52px;min-width:0;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cal button.ev{border:2px solid var(--link);font-weight:600}.cal button.ex{border-color:var(--hot);color:var(--hot)}.cal button:disabled{border-color:transparent;cursor:default;color:var(--mute)}
+.cal small{font-size:.65rem;font-weight:400;line-height:1.2}
+.cal button[aria-pressed=true]{background:var(--line)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;display:flex;gap:6px;padding:6px;border:1px solid var(--line)}
+nav.tabs button{flex:1;text-align:center;border-radius:6px;padding:10px 4px}nav.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card);font-weight:600}
+section.next{border:2px solid var(--hot)}.next .row{border:0}
+details{background:var(--card);border-radius:10px;padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}details section{padding:0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+</style></head><body><main>
+<h1>Расписание зимней сессии</h1>
+<p id="status" class="m">Загружаю расписание…</p>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+</main><script type="application/json" id="data">{"subjects": [{"events": [{"date": "2027-01-21", "kind": "Консультация", "note": "", "place": "ауд. 302", "time": "19:00–22:00"}, {"date": "2027-01-22", "kind": "Экзамен", "note": "", "place": "ауд. 302 (Воробьев + Аватков)", "time": "19:00–22:00"}], "id": "mni", "name": "Методология научных исследований", "tag": "МНИ", "teacher": "Воробьев С.В."}, {"events": [{"date": "2027-01-16", "kind": "Консультация", "note": "", "place": "дистант", "time": "12:00–13:30"}, {"date": "2027-01-18", "kind": "Экзамен", "note": "В идеале если кто-то сможет пораньше прийти, чтобы чуть быстрее закончить", "place": "ауд. 300 (Винокуров + Иванов)", "time": "19:00–22:00"}], "id": "dip", "name": "Дипломатия и ее эволюция", "tag": "Дипломатия", "teacher": "Винокуров В.И."}, {"events": [{"date": "2026-12-30", "kind": "Консультация", "note": "", "place": "дистант", "time": "16:00 (19:00?)–21:00"}, {"date": "2027-01-09", "kind": "Экзамен", "note": "", "place": "ауд. 300 (Тимакова + Неймарк)", "time": "16:00 (19:00?)–21:00"}], "id": "otmr", "name": "Основные тенденции мирового развития", "tag": "ОТМР", "teacher": "Тимакова О.А."}, {"events": [{"date": "2027-01-25", "kind": "Консультация", "note": "", "place": "ауд. 302", "time": "19:00–22:00"}, {"date": "2027-01-26", "kind": "Экзамен", "note": "", "place": "ауд. 302 (Воробьев + Сафонов)", "time": "19:00–22:00"}], "id": "nb", "name": "Национальная безопасность и национальные интересы России", "tag": "НБ", "teacher": "Воробьев С.В."}, {"events": [{"date": "2027-01-12", "kind": "Консультация", "note": "", "place": "ауд. 420", "time": "19:00–20:30"}, {"date": "2027-01-13", "kind": "Экзамен", "note": "", "place": "ауд. 300 (Штоль + Воробьев)", "time": "19:00–22:00"}], "id": "vpp", "name": "Внешнеполитический процесс современной России", "tag": "ВПП", "teacher": "Штоль В.В."}, {"events": [{"date": "2026-12-28", "kind": "Экзамен?", "note": "", "place": "ауд. 400", "time": "19:00–22:00"}, {"date": "2026-12-29", "kind": "Экзамен?", "note": "", "place": "ауд. 400 (Каблуков + Кохтюлина)", "time": "19:00–22:00"}], "id": "sikt", "name": "Современные информационно-коммуникационные технологии и стратегическое управление", "tag": "СИКТ", "teacher": "Кохтюлина И.Н."}, {"events": [{"date": "2026-12-23", "kind": "Зачет", "note": "Приходить тем, кто не ходил и не аттестован, т.е. получил менее 70 баллов", "place": "ауд. 408", "time": "18:00"}], "id": "prmip", "name": "Политика России в мировых интеграционных процессах", "tag": "ПРМИП", "teacher": "Агуреев С.А."}, {"events": [], "id": "balkans", "name": "Российская внешняя политика на Балканах", "tag": "Балканы", "teacher": "Суязова А.Г."}, {"events": [{"date": "2026-12-24", "kind": "Защита курсовых работ", "note": "Нужно принести распечатанную версию работы.", "place": "ауд. 300. Воробьев", "time": "18:00"}], "id": "kurs", "name": "Защита курсовых работ", "tag": "Курсовые", "teacher": "Воробьев"}]}</script><script id="js">
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+// [текст](https://...) и обычные адреса превращаются в ссылки
+function rich(s,tag='div',cls=''){const n=el(tag,{className:cls}),re=/\[([^\]]+)\]\((https?:\/\/[^\s]+?)\)(?![^\s.,;!?)])|(https?:\/\/[^\s]+)/g;let i=0,m;s=s||'';
+while(m=re.exec(s)){n.append(s.slice(i,m.index),el('a',{href:m[2]||m[3],target:'_blank',rel:'noopener',textContent:m[1]||m[3]}));i=re.lastIndex}
+n.append(s.slice(i));n.style.whiteSpace='pre-line';return n}
+const day=d=>d?new Date(d+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',weekday:'short'}):'Дата позже';
+const isPast=d=>d&&new Date(d+'T23:59')<new Date();
+let data=JSON.parse($('data').textContent),owner=false,changed=false;
+function row(e,subject){const exam=/экзамен|зач[её]т|защита/i.test(e.kind);
+const left=el('div',{},el('div',{className:'d',textContent:day(e.date)}),el('div',{className:'m',textContent:e.time||''}));
+const right=el('div',{},rich(e.kind+(subject?': '+subject:''),'div',exam?'exam':''),rich(e.place),rich(e.note,'div','m'));
+return el('div',{className:'row'+(isPast(e.date)?' past':'')},left,right)}
+function btn(text,fn){return el('button',{type:'button',textContent:text,onclick:fn})}
+const plain=s=>(s||'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
+const key=e=>(e.date||'9999')+(e.time||'');
+const first=s=>s.events.length?s.events.map(key).sort()[0]:'9999z';
+function page(d){
+return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Расписание зимней сессии</title><link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Literata:wght@600&display=swap" rel="stylesheet"><style id="css">'+$('css').textContent+'</style></head><body><main><h1>Расписание зимней сессии</h1><p id="status" class="m"></p><div id="app"></div><dialog id="dlg"></dialog></main><script type="application/json" id="data">'+JSON.stringify(d).replace(/</g,'\\u003c')+'<\/script><script id="js">'+$('js').textContent+'<\/script></body></html>'}
+let picked=null;
+const short=k=>{k=plain(k).toLowerCase();return k.startsWith('экзамен')?(k.endsWith('?')?'Э?':'Э'):/^зач[её]т/.test(k)?'З':k.startsWith('консульт')?'К':k.startsWith('защита')?'КР':'•'};
+function calendar(all){const box=el('section'),info=el('div'),iso=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+const dated=all.filter(([e])=>e.date);
+[...new Set(dated.map(([e])=>e.date.slice(0,7)))].sort().forEach(ym=>{const [y,m]=ym.split('-').map(Number),g=el('div',{className:'cal'});
+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(w=>g.append(el('b',{textContent:w})));
+for(let i=(new Date(y,m-1,1).getDay()+6)%7;i>0;i--)g.append(el('span'));
+for(let d=1;d<=new Date(y,m,0).getDate();d++){const date=iso(y,m,d),ev=dated.filter(([e])=>e.date===date),b=btn(String(d),()=>{picked=date;g.after(info);show()});b.dataset.date=date;
+if(ev.length){const kinds=[...new Set(ev.map(([e])=>short(e.kind)))];b.className=ev.some(([e])=>/экзамен|зач[её]т|защита/i.test(e.kind))?'ev ex':'ev';b.append(el('small',{textContent:kinds.join(' ')}));b.ariaLabel=day(date)+': '+ev.map(([e,n])=>plain(e.kind)+' '+n).join(', ')}else b.disabled=true;g.append(b)}
+const title=new Date(y,m-1,1).toLocaleDateString('ru-RU',{month:'long'});box.append(el('h3',{textContent:title[0].toUpperCase()+title.slice(1)+' '+y}),g)});
+function show(){box.querySelectorAll('[data-date]').forEach(b=>b.ariaPressed=b.dataset.date===picked);info.replaceChildren(...dated.filter(([e])=>e.date===picked).map(([e,n])=>row(e,n)));if(!info.children.length)info.append(el('p',{className:'m',textContent:'Нажмите на выделенный день, чтобы увидеть подробности.'}))}
+box.append(el('p',{className:'m',textContent:'К — консультация, Э — экзамен, З — зачёт, КР — защита курсовых'}));const cur=box.querySelector('[data-date="'+picked+'"]');cur?cur.parentNode.after(info):box.prepend(info);show();return box}
+let tab='cal';const opened=new Set();
+function render(){const app=$('app');app.replaceChildren();const S=data.subjects.slice().sort((a,b)=>first(a).localeCompare(first(b)));
+const all=S.flatMap(s=>s.events.map(e=>[e,plain(s.name)===e.kind?'':plain(s.name)])).sort((a,b)=>key(a[0]).localeCompare(key(b[0])));
+const list=items=>{const c=el('section');items.forEach(([e,n])=>c.append(row(e,n)));return c};
+const next=all.find(([e])=>e.date&&!isPast(e.date));
+if(next){const n=Math.round((new Date(next[0].date+'T00:00')-new Date().setHours(0,0,0,0))/864e5),c=list([next]);c.className='next';c.prepend(el('b',{textContent:'Ближайшее: '+(n===0?'сегодня':n===1?'завтра':'через '+n+' дн.')}));app.append(c)}
+const tabs=el('nav',{className:'tabs'});[['cal','Календарь'],['list','По датам'],['subj','Предметы']].forEach(([id,t])=>{const x=btn(t,()=>{tab=id;render()});x.ariaPressed=tab===id;tabs.append(x)});app.append(tabs);
+if(tab==='cal')app.append(calendar(all));
+if(tab==='list'){const past=all.filter(([e])=>isPast(e.date));app.append(list(all.filter(([e])=>!isPast(e.date))));if(past.length)app.append(el('details',{},el('summary',{textContent:'Прошедшие ('+past.length+')'}),list(past)))}
+if(tab==='subj'){S.forEach(s=>{const c=el('details',{open:opened.has(s.id)},el('summary',{},rich(s.name,'span')),rich(s.teacher,'div','m'));c.ontoggle=()=>c.open?opened.add(s.id):opened.delete(s.id);
+s.events.slice().sort((a,b)=>key(a).localeCompare(key(b))).forEach(e=>c.append(row(e)));if(!s.events.length)c.append(el('p',{className:'m',textContent:'Даты пока не объявлены'}));
+if(owner)c.append(el('div',{className:'bar'},btn('Изменить',()=>edit(s.id))));app.append(c)});
+if(owner)app.append(btn('Добавить предмет',()=>edit(null)))}}
+function edit(id){const d=$('dlg'),s=structuredClone(data.subjects.find(x=>x.id===id)||{id:'n'+Date.now(),tag:'',name:'',teacher:'',events:[]});let last=null;
+const field=(obj,key,title,type)=>{const i=el(type==='area'?'textarea':'input',{value:obj[key]||''});if(type==='date')i.type='date';else i.onfocus=()=>last=i;i.oninput=()=>obj[key]=i.value;return el('label',{},title,i)};
+const evs=el('div');const draw=()=>{evs.replaceChildren(...s.events.map((e,n)=>el('fieldset',{},field(e,'kind','Что (консультация, экзамен…)'),field(e,'date','Дата','date'),field(e,'time','Время'),field(e,'place','Место и преподаватели','area'),field(e,'note','Комментарий','area'),el('div',{className:'bar'},btn('Удалить событие',()=>{s.events.splice(n,1);draw()})))))};draw();
+const msg=el('p',{className:'m',textContent:'Ссылка: выделите слова в любом поле, вставьте адрес ниже и нажмите «Прикрепить».'});
+const url=el('input',{placeholder:'https://…'});
+const link=btn('Прикрепить ссылку',()=>{const u=url.value.trim().replace(/\)/g,'%29').replace(/\(/g,'%28');
+if(!last||last.selectionStart===last.selectionEnd||!/^https?:\/\/\S+$/.test(u)){msg.textContent='Сначала выделите слова в поле и вставьте адрес, начинающийся с https://';return}
+last.setRangeText('['+last.value.slice(last.selectionStart,last.selectionEnd)+']('+u+')');last.dispatchEvent(new Event('input'));url.value='';msg.textContent='Ссылка добавлена. Не забудьте сохранить.'});
+const save=async list=>{msg.textContent='Сохраняю…';try{data={subjects:list};changed=true;d.close();render()}catch(e){msg.textContent='Не удалось сохранить. Обновите страницу и попробуйте ещё раз.'}};
+const upsert=()=>{const l=data.subjects.slice(),n=l.findIndex(x=>x.id===s.id);n<0?l.push(s):l[n]=s;save(l)};
+let sure=false;const del=btn('Удалить предмет',()=>{if(!sure){sure=true;del.textContent='Точно удалить?';return}save(data.subjects.filter(x=>x.id!==s.id))});
+d.replaceChildren(msg,url,link,field(s,'name','Название','area'),field(s,'teacher','Преподаватель'),evs,
+btn('Добавить событие',()=>{s.events.push({kind:'',date:'',time:'',place:'',note:''});draw()}),
+el('div',{className:'bar'},btn('Сохранить',upsert),btn('Отмена',()=>d.close()),del));d.showModal()}
+$('status').textContent='';render();
+function download(){const a=el('a',{href:URL.createObjectURL(new Blob([page(data)],{type:'text/html'})),download:'index.html'});document.body.append(a);a.click();a.remove();changed=false}
+onbeforeunload=e=>{if(changed)e.preventDefault()};
+function mode(){owner=location.hash==='#edit';$('status').replaceChildren();if(owner)$('status').append('Режим редактирования. После правок скачайте файл и загрузите его на хостинг вместо старого. ',btn('Скачать обновлённый файл',download));render()}
+onhashchange=mode;mode();
+</script></body></html>
